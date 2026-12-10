@@ -63,6 +63,7 @@
     buildSpecs(p);
     buildSimilar(p, products);
     setupBuy(p);
+    if (window.ArgoCompare) $('buyCompare').appendChild(window.ArgoCompare.toggle(p, 'pdp', $('buyCompare')));
     setupTabs();
 
     page.hidden = false;

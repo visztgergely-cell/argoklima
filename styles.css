@@ -1224,3 +1224,121 @@ p { margin: 0; }
   .site-nav { top: 72px; left: auto; right: 20px; transform: none; width: min(360px, calc(100vw - 40px)); border: 0; background: #fff; }
   .cart-link { top: 20px; right: 74px; }
 }
+
+/* ============ Compare: toggles, bottom bar, compare page ============ */
+.cmp-toggle {
+  display: inline-flex; align-items: center; gap: 7px; padding: 0; border: 0; background: none; cursor: pointer;
+  font: 500 14px var(--font-body); color: var(--muted); text-align: left; transition: color .2s;
+}
+.cmp-toggle:hover, .cmp-toggle[aria-pressed="true"] { color: var(--navy); }
+.cmp-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 4px; }
+.cmp-icon { flex: none; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cmp-toggle--card { font-size: 13px; }
+.cmp-toggle--pdp { font-size: 15px; }
+.buy-compare { margin-top: 16px; }
+.product-links { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.product-actions { flex-wrap: wrap; row-gap: 12px; }
+.cmp-toggle--card { white-space: nowrap; }
+.cmp-msg { margin-top: 10px; font-size: 13px; font-weight: 500; color: var(--navy); }
+.cmp-msg[hidden] { display: none; }
+
+/* bar: off-white, one hairline on top, no shadow */
+body.has-cmp-bar { padding-bottom: var(--cmp-bar-h, 0px); }
+.cmp-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 39;
+  padding: 10px 0 calc(10px + env(safe-area-inset-bottom));
+  background: var(--paper); border-top: 1px solid var(--rule);
+}
+.cmp-bar[hidden] { display: none; }
+.cmp-bar-inner { display: flex; align-items: center; gap: 20px; max-width: 1240px; margin: 0 auto; padding: 0 var(--pad-x); }
+.cmp-bar-items { display: flex; gap: 10px; margin: 0; padding: 7px 7px 0 0; list-style: none; }
+.cmp-thumb { position: relative; width: 60px; height: 45px; background: var(--tint-huto); }
+.cmp-thumb[data-type="huto-futo"] { background: var(--tint-huto-futo); }
+.cmp-thumb[data-type="kulteri-nelkul"] { background: var(--tint-kulteri-nelkul); }
+.cmp-thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.cmp-thumb-x {
+  position: absolute; top: -7px; right: -7px; display: grid; place-items: center; width: 20px; height: 20px; padding: 0;
+  border: 1px solid var(--rule); background: var(--paper); color: var(--navy); font: 500 14px/1 var(--font-body); cursor: pointer;
+}
+.cmp-thumb-x:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
+.cmp-bar-count { margin-right: auto; font-size: 15px; font-weight: 600; color: var(--navy); }
+.cmp-bar-clear, .cmp-remove {
+  padding: 0; border: 0; cursor: pointer; font: 500 14px var(--font-body); color: var(--muted);
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size .25s ease, color .2s;
+}
+.cmp-bar-clear:hover, .cmp-remove:hover { color: var(--navy); background-size: 100% 1px; }
+.cmp-bar-go {
+  display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 22px;
+  background: var(--navy); color: #fff; font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: background .2s;
+}
+.cmp-bar-go:hover { background: #24384A; }
+.cmp-bar-go[aria-disabled="true"] { background: none; box-shadow: inset 0 0 0 1px var(--rule); color: var(--muted); cursor: not-allowed; }
+.cmp-bar-clear:focus-visible, .cmp-remove:focus-visible, .cmp-bar-go:focus-visible, .cmp-thumb-x:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 599px) {
+  /* phones: count + Törlés on top, thumbnails + button below */
+  .cmp-bar-inner { flex-wrap: wrap; gap: 6px 16px; }
+  .cmp-bar-count { order: 1; font-size: 14px; }
+  .cmp-bar-clear { order: 2; }
+  .cmp-bar-items { order: 3; }
+  .cmp-bar-go { order: 4; margin-left: auto; height: 42px; padding: 0 16px; }
+}
+
+/* compare page */
+.cmp-main { padding-top: 40px; padding-bottom: 120px; }
+.cmp-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; margin-bottom: 40px; }
+.cmp-head h1 { font-size: clamp(36px, 5.5vw, 60px); line-height: 1.02; letter-spacing: -.035em; }
+.cmp-diff { position: relative; display: inline-flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 500; color: var(--navy); cursor: pointer; }
+.cmp-diff[hidden], .cmp-scroll[hidden], .cmp-empty[hidden] { display: none; }
+.cmp-diff input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.cmp-diff-track { position: relative; flex: none; width: 38px; height: 22px; border: 1px solid var(--navy); transition: background .2s; }
+.cmp-diff-track::after {
+  content: ''; position: absolute; top: 4px; left: 4px; width: 12px; height: 12px; background: var(--navy);
+  transition: transform .2s ease, background .2s;
+}
+.cmp-diff input:checked + .cmp-diff-track { background: var(--navy); }
+.cmp-diff input:checked + .cmp-diff-track::after { background: var(--paper); transform: translateX(16px); }
+.cmp-diff input:focus-visible + .cmp-diff-track { outline: 2px solid var(--blue); outline-offset: 3px; }
+
+.cmp-scroll { overflow-x: auto; }
+.cmp-table {
+  width: 100%; max-width: calc(220px + var(--cmp-cols, 3) * 340px);
+  border-collapse: separate; border-spacing: 0; table-layout: fixed; font-size: 15px;
+}
+.cmp-table th, .cmp-table td { padding: 14px 24px 14px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.cmp-table tr > :first-child { position: sticky; left: 0; z-index: 1; width: 220px; background: var(--paper); }
+.cmp-table tbody th { font-weight: 500; color: var(--muted); }
+.cmp-table td { font-weight: 600; color: var(--navy); }
+.cmp-table td.is-empty { font-weight: 400; color: var(--muted); }
+.cmp-table tr[hidden] { display: none; }
+.cmp-table .cmp-corner, .cmp-table .cmp-prod { padding-bottom: 28px; border-bottom: 0; }
+.cmp-table .cmp-group th { position: static; padding: 36px 0 12px; border-bottom-color: var(--navy); }
+.cmp-group span {
+  position: sticky; left: 0; font-family: var(--font-head); font-size: 13px; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--navy);
+}
+.cmp-table tbody:first-of-type .cmp-group th { padding-top: 0; }
+
+.cmp-well { position: relative; display: block; aspect-ratio: 4 / 3; margin-bottom: 18px; background: var(--tint-huto); }
+.cmp-prod[data-type="huto-futo"] .cmp-well { background: var(--tint-huto-futo); }
+.cmp-prod[data-type="kulteri-nelkul"] .cmp-well { background: var(--tint-kulteri-nelkul); }
+.cmp-well img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; }
+.cmp-name { display: block; font-size: 18px; font-weight: 600; line-height: 1.3; color: var(--navy); text-decoration: none; }
+.cmp-name:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cmp-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-top: 8px; font-size: 14px; font-weight: 500; color: var(--navy); }
+.cmp-price b { font-family: var(--font-head); font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+.cmp-price s { font-size: 13px; color: var(--muted); }
+.cmp-prod .product-cart, .cmp-prod .product-soon { margin-top: 16px; }
+.cmp-remove { display: table; margin-top: 14px; }
+.cmp-empty p { max-width: 40ch; margin-bottom: 24px; font-size: 19px; line-height: 1.5; color: var(--text-2); }
+
+@media (max-width: 699px) {
+  /* phones: the table scrolls sideways under a sticky label column; one product ≈ 70vw */
+  .cmp-scroll { margin: 0 calc(-1 * var(--pad-x)); }
+  .cmp-table { width: calc(30vw + var(--cmp-cols, 2) * 70vw); max-width: none; font-size: 14px; }
+  .cmp-table tr > :first-child { width: 30vw; padding-left: var(--pad-x); padding-right: 12px; box-shadow: inset -1px 0 0 var(--rule); }
+  .cmp-table .cmp-group th { padding-left: var(--pad-x); box-shadow: none; }
+  .cmp-group span { left: var(--pad-x); }
+  .cmp-table .cmp-prod, .cmp-table td { padding-left: 14px; padding-right: 14px; }
+  .cmp-name { font-size: 16px; }
+  .cmp-price b { font-size: 22px; }
+}

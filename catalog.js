@@ -76,7 +76,7 @@
         '<p class="product-price"><b></b><small>Ft-tól</small></p>' +
         '<p class="product-stock"></p>' +
         '<div class="product-actions">' +
-          '<a class="product-more">Részletek <span aria-hidden="true">→</span></a>' +
+          '<div class="product-links"><a class="product-more">Részletek <span aria-hidden="true">→</span></a></div>' +
           '<button type="button" class="product-cart">Kosárba</button>' +
         '</div>' +
       '</div>';
@@ -100,6 +100,9 @@
     var more = body.querySelector('.product-more');
     more.href = url;
     more.setAttribute('aria-label', 'Részletek: ' + p.name);
+    if (window.ArgoCompare) {                 // "Összehasonlítás" toggle; the "max 3" note goes under the actions
+      more.parentNode.appendChild(window.ArgoCompare.toggle(p, 'card', body.querySelector('.product-foot')));
+    }
     var cart = body.querySelector('.product-cart');
     if (p.available === false) {             // not orderable yet: a label instead of the cart button
       var soon = document.createElement('span');
