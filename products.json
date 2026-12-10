@@ -17,7 +17,8 @@
       "available": true,
       "availability": "Készletről",
       "description": "Csendes hűtő-fűtő mobilklíma nagyobb szobákba. Wifin keresztül a telefonodról is irányíthatod.",
-      "image": "assets/products/argo-milo-evo-silent.webp",
+      "image": "assets/products/milo-evo-silent.webp",
+      "image2x": "assets/products/milo-evo-silent-2x.webp",
       "url": "#",
       "cartUrl": "#",
       "shopUrl": "https://xxl-klima.hu/ARGO-MILO-EVO-SILENT-Mobil-Klima"
@@ -38,7 +39,8 @@
       "available": true,
       "availability": "Készletről",
       "description": "Inverteres, ezért halkabb és takarékosabb. Nyáron 40 m²-ig hűt, télen fűt.",
-      "image": "assets/products/argo-milo-inverter-supersilent.webp",
+      "image": "assets/products/milo-inverter-supersilent.webp",
+      "image2x": "assets/products/milo-inverter-supersilent-2x.webp",
       "url": "#",
       "cartUrl": "#",
       "shopUrl": "https://xxl-klima.hu/ARGO-MILO-INVERTER-SUPERSILENT-Mobil-Klima"
@@ -59,7 +61,8 @@
       "available": true,
       "availability": "Készletről",
       "description": "Inverteres monoblokk klíma a falra. Hűt és fűt, és nem kell hozzá külső egység a homlokzatra.",
-      "image": "assets/products/argo-apollo-12hp.webp",
+      "image": "assets/products/apollo-12hp.webp",
+      "image2x": "assets/products/apollo-12hp-2x.webp",
       "url": "#",
       "cartUrl": "#",
       "shopUrl": "https://xxl-klima.hu/ARGO-APOLLO-12HP-Kulteri-Nelkuli-Klima"
@@ -80,7 +83,8 @@
       "available": false,
       "availability": "2027 márciustól",
       "description": "4,1 kW hűtés és 3,2 kW fűtés, 40 m²-es helyiségig. Wifivel is vezérelhető.",
-      "image": "assets/products/argo-thor-plus-hp.webp",
+      "image": "assets/products/thor-plus-hp.webp",
+      "image2x": "assets/products/thor-plus-hp-2x.webp",
       "url": "#",
       "cartUrl": "#",
       "shopUrl": "https://xxl-klima.hu/ARGO-THOR-PLUS-HP-Mobil-Klima"
@@ -101,7 +105,8 @@
       "available": false,
       "availability": "2027 márciustól",
       "description": "Karcsú hűtő-fűtő mobilklíma, 3,54 kW hűtéssel. Wifivel is irányítható.",
-      "image": "assets/products/argo-twiggy-plus.webp",
+      "image": "assets/products/twiggy-plus.webp",
+      "image2x": "assets/products/twiggy-plus-2x.webp",
       "url": "#",
       "cartUrl": "#",
       "shopUrl": "https://xxl-klima.hu/ARGO-TWIGGY-PLUS-Mobil-Klima"
@@ -122,7 +127,8 @@
       "available": false,
       "availability": "2027 márciustól",
       "description": "Hűt és fűt, 40 m²-es helyiségig. Az alkalmazással távolról is bekapcsolhatod.",
-      "image": "assets/products/argo-alpha-plus.webp",
+      "image": "assets/products/alpha-plus.webp",
+      "image2x": "assets/products/alpha-plus-2x.webp",
       "url": "#",
       "cartUrl": "#",
       "shopUrl": "https://xxl-klima.hu/ARGO-ALPHA-PLUS-Mobil-Klima"
@@ -143,7 +149,8 @@
       "available": false,
       "availability": "2027 márciustól",
       "description": "Erős hűtő-fűtő gép nappaliba vagy nagy hálószobába. Wifivel is vezérelhető.",
-      "image": "assets/products/argo-odin-plus.webp",
+      "image": "assets/products/odin-plus.webp",
+      "image2x": "assets/products/odin-plus-2x.webp",
       "url": "#",
       "cartUrl": "#",
       "shopUrl": "https://xxl-klima.hu/ARGO-ODIN-PLUS-Mobil-Klima"
@@ -164,7 +171,8 @@
       "available": false,
       "availability": "2027 márciustól",
       "description": "Hűtő mobilklíma 25 m²-ig, wifivel. Bedugod, és már hűt is.",
-      "image": "assets/products/argo-iside-art-wf.webp",
+      "image": "assets/products/iside-art-wf.webp",
+      "image2x": "assets/products/iside-art-wf-2x.webp",
       "url": "#",
       "cartUrl": "#",
       "shopUrl": "https://xxl-klima.hu/ARGO-ISIDE-ART-WF-Mobil-Klima"
@@ -185,7 +193,8 @@
       "available": false,
       "availability": "2027 márciustól",
       "description": "Kompakt hűtő mobilklíma kisebb szobákba, 20 m²-ig.",
-      "image": "assets/products/argo-lari-art.webp",
+      "image": "assets/products/lari-art.webp",
+      "image2x": "assets/products/lari-art-2x.webp",
       "url": "#",
       "cartUrl": "#",
       "shopUrl": "https://xxl-klima.hu/ARGO-LARI-ART-Mobil-Klima"
@@ -206,7 +215,8 @@
       "available": false,
       "availability": "2027 márciustól",
       "description": "Egyszerű, kis hűtő mobilklíma 20 m²-ig. Nem kell hozzá szerelő.",
-      "image": "assets/products/argo-etienne.webp",
+      "image": "assets/products/etienne.webp",
+      "image2x": "assets/products/etienne-2x.webp",
       "url": "#",
       "cartUrl": "#",
       "shopUrl": "https://xxl-klima.hu/ARGO-ETIENNE-Mobil-Klima"

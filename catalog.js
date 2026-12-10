@@ -33,6 +33,16 @@
   function asset(path) {
     return /^(https?:)?\//.test(path) ? path : BASE + path;
   }
+  // Product photo: 4:3 transparent cut-outs, 640x480 (image) and 1280x960 (image2x).
+  // sizes = how wide the image is shown, so the browser picks the sharp one when it is large.
+  function productImage(img, p, sizes) {
+    img.src = asset(p.image);
+    if (p.image2x) {
+      img.srcset = asset(p.image) + ' 640w, ' + asset(p.image2x) + ' 1280w';
+      img.sizes = sizes || '400px';
+    }
+    return img;
+  }
   // termek/?slug=<slug> (works on any static host, no rewrite needed); the slug is the product id
   function productUrl(p) {
     return BASE + 'termek/?slug=' + encodeURIComponent(p.slug || p.id);
@@ -50,7 +60,7 @@
     well.tabIndex = -1;                      // "Részletek" is the keyboard target
     well.setAttribute('aria-hidden', 'true');
     var img = document.createElement('img');
-    img.src = asset(p.image);
+    productImage(img, p, '(min-width: 900px) 34vw, (min-width: 600px) 50vw, 100vw');
     img.alt = '';
     img.loading = 'lazy';
     well.appendChild(img);
@@ -124,6 +134,7 @@
     formatHuf: formatHuf,
     formatKw: formatKw,
     asset: asset,
+    productImage: productImage,
     productUrl: productUrl,
     productCard: productCard
   };

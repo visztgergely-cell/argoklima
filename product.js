@@ -84,8 +84,8 @@
     // Placeholder set until real product photos exist: the cut-out, a close-up of
     // its top, and the category photo for the type.
     return [
-      { src: p.image, kind: 'cutout', alt: p.name },
-      { src: p.image, kind: 'detail', alt: p.name + ', közelebbről' },
+      { src: p.image, src2x: p.image2x, kind: 'cutout', alt: p.name },
+      { src: p.image, src2x: p.image2x, kind: 'detail', alt: p.name + ', közelebbről' },
       { src: 'assets/cat-' + p.type + '.webp', kind: 'scene', alt: C.typeName(p.type) + ' klíma egy otthonban (illusztráció)' }
     ];
   }
@@ -103,6 +103,10 @@
       fig.className = 'g-slide g-' + (s.kind || 'cutout');
       var img = document.createElement('img');
       img.src = C.asset(s.src);
+      if (s.src2x) {                         // the big slide: 2x as soon as it is shown wider than 640px
+        img.srcset = C.asset(s.src) + ' 640w, ' + C.asset(s.src2x) + ' 1280w';
+        img.sizes = s.kind === 'detail' ? '(min-width: 900px) 120vw, 200vw' : '(min-width: 900px) 55vw, 100vw';
+      }
       img.alt = s.alt || p.name;
       if (i > 0) img.loading = 'lazy';
       fig.appendChild(img);

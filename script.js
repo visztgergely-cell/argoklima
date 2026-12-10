@@ -223,7 +223,7 @@
     var wrap = make('div', cls);
     wrap.dataset.type = p.type;
     var img = make('img');
-    img.src = ArgoCatalog.asset(p.image);
+    ArgoCatalog.productImage(img, p, cls === 'conf-alt-img' ? '86px' : '(min-width: 560px) 260px, 100vw');
     img.alt = '';
     wrap.appendChild(img);
     return wrap;
