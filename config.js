@@ -38,7 +38,7 @@ window.ARGO_CONFIG = {
   maxAlternatives: 2,
 
   // 5. "Nincs pontos találat" contact link
-  contactUrl: 'mailto:info@argoclima.hu',
+  contactUrl: 'mailto:info@xxl-klima.hu',
 
   // Texts
   text: {

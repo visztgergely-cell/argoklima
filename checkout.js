@@ -246,7 +246,7 @@
       submitting = false;
       btn.disabled = false;
       btn.removeAttribute('aria-busy');
-      $('coSubmitErr').textContent = 'A rendelést most nem sikerült elküldeni. Próbáld újra pár perc múlva, vagy hívj minket: [+36 XX XXX XXXX].';
+      $('coSubmitErr').textContent = 'A rendelést most nem sikerült elküldeni. Próbáld újra pár perc múlva, vagy hívj minket: +36 20 992 2600.';
     });
   });
 })();
