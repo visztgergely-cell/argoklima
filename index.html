@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Argoclima Magyarország – mobil és kültéri egység nélküli klímák</title>
+  <meta name="description" content="Az olasz Argoclima hivatalos magyar oldala. Mobilklímák és kültéri egység nélküli klímák magyarországi raktárról. Segítünk választani.">
+  <link rel="icon" href="assets/argo-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    document.documentElement.classList.add('js');
+    // Start at the hero on refresh or a fresh visit: no scroll restore, no jump to a #section.
+    // Exception: a menu link from one of our own pages (e.g. a product page → /#gyik) keeps its target.
+    (function () {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      var fromOwnPage = document.referrer.indexOf(location.origin + '/') === 0 && (!nav || nav.type === 'navigate');
+      if (location.hash && fromOwnPage) return;
+      // a category link (?kat=huto#kinalat) opens the products section, also on reload
+      if (new URLSearchParams(location.search).has('kat')) return;
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      // only if the visitor hasn't started doing something before the page finished loading
+      var touched = false;
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) { addEventListener(t, function () { touched = true; }, { once: true, passive: true }); });
+      window.addEventListener('load', function () { if (!touched) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); });
+    })();
+  </script>
+</head>
+<body>
+
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+
+<!-- HEADER (sits over the hero video, scrolls away with it) -->
+<header class="site-header">
+  <a href="#" class="logo" aria-label="Argo – improve your life"><img src="assets/argo-logo.png" alt="Argo – improve your life" width="281" height="205"></a>
+  <nav id="site-nav" class="site-nav" aria-label="Fő navigáció">
+    <a class="on" href="#">Főoldal</a>
+    <a href="#termekek">Kategóriák</a>
+    <a href="#valaszto">Melyik való neked?</a>
+    <a href="#kinalat">Termékek</a>
+    <a href="#gyik">GYIK</a>
+    <a href="#hirlevel">Hírlevél</a>
+  </nav>
+  <div class="header-actions">
+    <span class="cart-spot" aria-hidden="true"></span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menü</span>
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Cart pill: fixed to the top right corner while scrolling, kept outside the header -->
+<a class="cart-link cart-fixed" href="/kosar/" aria-label="Kosár, 0 termék"><span class="cart-label">Kosár</span><span class="cart-count" aria-hidden="true">0</span></a>
+
+<main id="main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <video class="hero-media" autoplay muted loop playsinline preload="auto" poster="assets/hero-poster.webp" aria-hidden="true">
+      <source src="assets/hero-loop.webm" type="video/webm">
+      <source src="assets/hero-loop.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+      <div class="hero-copy">
+        <h1>Hűvös otthon.<br>Olasz módra.</h1>
+        <p class="lead">Mobil és kültéri egység nélküli klímák az Argoclimától, magyarországi raktárról. Válaszd ki a hozzád illőt, a többit mi intézzük.</p>
+        <div class="temps" role="img" aria-label="Kint 37 fok, bent 25 fok"><div><small>Kint</small><b>37°</b></div><i></i><div><small>Bent</small><b class="cool">25°</b></div></div>
+        <div class="ctas"><a class="btn btn-dark" href="#termekek">Klímák megtekintése →</a><a class="btn btn-alt" href="#valaszto">Melyik való nekem?</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section id="termekek" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Mire van szükséged?</h2>
+        <p>Válassz egyet, és rögtön látod az árat. Mindenre fix ár.</p>
+      </div>
+    </div>
+
+    <div class="cards reveal" id="cards">
+      <article class="card is-active" data-category="huto">
+        <img class="card-img" src="assets/cat-huto.webp" alt="Hűtő mobilklíma egy világos nappaliban" width="1376" height="768" loading="lazy" style="object-position: 64% 50%">
+        <div class="card-body">
+          <h3>Hűtő</h3>
+          <p>Gyors, mozgatható hűtés egy-egy szobába.</p>
+          <div class="card-foot">
+            <span class="price">[129 900] Ft-tól</span>
+            <a class="btn btn-light" href="?kat=huto#kinalat">Ezt választom <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="huto-futo">
+        <img class="card-img" src="assets/cat-huto-futo.webp" alt="Hűtő-fűtő mobilklíma egy téli hálószobában" width="1376" height="768" loading="lazy" style="object-position: 56% 50%">
+        <div class="card-body">
+          <h3>Hűtő-fűtő</h3>
+          <p>Nyáron hűt, télen fűt. Egész évre.</p>
+          <div class="card-foot">
+            <span class="price">[198 888] Ft-tól</span>
+            <a class="btn btn-light" href="?kat=huto-futo#kinalat">Ezt választom <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" data-category="kulteri-nelkul">
+        <img class="card-img" src="assets/cat-kulteri-nelkul.webp" alt="Kültéri egység nélküli klíma a falon" width="1376" height="768" loading="lazy" style="object-position: 50% 30%">
+        <div class="card-body">
+          <h3>Kültéri egység nélkül</h3>
+          <p>Inverteres monoblokk. Nincs külső egység a falon.</p>
+          <div class="card-foot">
+            <span class="price">[388 888] Ft-tól</span>
+            <a class="btn btn-light" href="?kat=kulteri-nelkul#kinalat">Ezt választom <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONFIGURATOR -->
+  <section id="valaszto" class="section configurator">
+    <div class="container">
+      <div class="section-head reveal">
+        <h2>Melyik való neked?</h2>
+        <p>Add meg a szobád adatait, és rögtön látod, melyik gép kell.</p>
+      </div>
+
+      <form class="conf reveal" id="conf" novalidate>
+        <!-- Left: grid-lined panel + stats -->
+        <div class="conf-left">
+          <div class="conf-panel" id="confPanel" aria-live="polite">
+            <div class="conf-empty" id="confEmpty">
+              <p class="conf-empty-title">Válaszolj az öt kérdésre, és itt megjelenik, melyik gép illik hozzád.</p>
+              <p class="conf-empty-left" id="confEmptyLeft">Még 5 kérdés van hátra</p>
+            </div>
+            <div class="conf-result" id="confResult" hidden>
+              <div class="conf-note" id="confNote" hidden></div>
+              <div class="conf-cards" id="confCards"></div>
+            </div>
+          </div>
+          <dl class="conf-stats">
+            <div><dt>Terület</dt><dd id="statArea">–</dd></div>
+            <div><dt>Javasolt teljesítmény</dt><dd id="statKw">–</dd></div>
+            <div><dt>Típus</dt><dd id="statType">–</dd></div>
+            <div><dt>Ár</dt><dd id="statPrice">–</dd></div>
+          </dl>
+        </div>
+
+        <!-- Right: questions + contact -->
+        <div class="conf-right">
+          <fieldset class="conf-group">
+            <legend class="conf-label">Hűtés / fűtés</legend>
+            <div class="tabs">
+              <label class="tab"><input type="radio" name="mode" value="cool"><span>Csak hűtés</span></label>
+              <label class="tab"><input type="radio" name="mode" value="heat"><span>Csak fűtés</span></label>
+              <label class="tab"><input type="radio" name="mode" value="both"><span>Hűtés és fűtés is</span></label>
+            </div>
+          </fieldset>
+
+          <div class="conf-group">
+            <div class="slider-head">
+              <label class="conf-label" for="width">Szélesség</label>
+              <output class="slider-val" id="widthVal" for="width">0,00 m</output>
+            </div>
+            <input class="slider" type="range" id="width" name="width" min="0" max="15" step="0.1" value="0">
+          </div>
+
+          <div class="conf-group">
+            <div class="slider-head">
+              <label class="conf-label" for="length">Hosszúság</label>
+              <output class="slider-val" id="lengthVal" for="length">0,00 m</output>
+            </div>
+            <input class="slider" type="range" id="length" name="length" min="0" max="15" step="0.1" value="0">
+          </div>
+
+          <fieldset class="conf-group">
+            <legend class="conf-label">Hány szobát szeretnél hűteni?</legend>
+            <div class="tabs">
+              <label class="tab"><input type="radio" name="rooms" value="1"><span>Egyet</span></label>
+              <label class="tab"><input type="radio" name="rooms" value="2"><span>Kettőt</span></label>
+              <label class="tab"><input type="radio" name="rooms" value="3"><span>Hármat vagy többet</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="conf-group">
+            <legend class="conf-label">Mennyire süt be a nap?</legend>
+            <div class="tabs">
+              <label class="tab"><input type="radio" name="sun" value="low"><span>Alig</span></label>
+              <label class="tab"><input type="radio" name="sun" value="mid"><span>Közepesen</span></label>
+              <label class="tab"><input type="radio" name="sun" value="high"><span>Erősen</span></label>
+            </div>
+          </fieldset>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="kinalat" class="catalog" aria-labelledby="catalogTitle">
+    <div class="container">
+      <p class="catalog-label">Termékek</p>
+      <h2 class="catalog-title" id="catalogTitle">Az egész Argoclima kínálat, egy helyen.</h2>
+
+      <div class="catalog-tabs" role="group" aria-label="Szűrés típus szerint">
+        <button type="button" class="catalog-tab" data-filter="all" aria-pressed="true">Mind <span class="catalog-count" data-count="all"></span></button>
+        <button type="button" class="catalog-tab" data-filter="huto" aria-pressed="false">Hűtő <span class="catalog-count" data-count="huto"></span></button>
+        <button type="button" class="catalog-tab" data-filter="huto-futo" aria-pressed="false">Hűtő-fűtő <span class="catalog-count" data-count="huto-futo"></span></button>
+        <button type="button" class="catalog-tab" data-filter="kulteri-nelkul" aria-pressed="false">Kültéri egység nélkül <span class="catalog-count" data-count="kulteri-nelkul"></span></button>
+      </div>
+
+      <div class="catalog-grid" id="catalogGrid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- BRAND -->
+  <section id="marka" class="brand-section" aria-labelledby="brandTitle">
+    <div class="container brand">
+      <div class="brand-copy">
+        <p class="brand-label">ARGOCLIMA SPA · OLASZORSZÁG</p>
+        <h2 id="brandTitle">Olasz klímagyártó, most már itthon is.</h2>
+        <p class="brand-body">2026 októbere óta cégünk képviseli Magyarországon az Argoclimát, Olaszország egyik vezető klíma- és hőszivattyú-gyártóját. A kínálatban mobil és split klímák, kültéri egység nélküli monoblokkok, valamint saját fejlesztésű hőszivattyúk vannak, ez utóbbiakat Olaszországban gyártják.</p>
+      </div>
+      <div class="brand-side">
+        <ol class="brand-facts">
+          <li class="reveal"><span class="fact-i" aria-hidden="true">01</span><div><b>2026. október</b><span>óta képviseljük Magyarországon</span></div></li>
+          <li class="reveal"><span class="fact-i" aria-hidden="true">02</span><div><b>Olaszország</b><span>itt gyártják a hőszivattyúkat</span></div></li>
+          <li class="reveal"><span class="fact-i" aria-hidden="true">03</span><div><b>10 perc</b><span>alatt beszerelhető az Ulisse Eco</span></div></li>
+          <li class="reveal"><span class="fact-i" aria-hidden="true">04</span><div><b>Mobil · split · monoblokk</b><span>és saját fejlesztésű hőszivattyúk</span></div></li>
+        </ol>
+        <div class="brand-feature">
+          <p class="brand-tag">Várhatóan 2026 végétől elérhető</p>
+          <p class="brand-feature-text">Ulisse Eco: az egyedülálló klíma, amely akár 10 perc alatt beszerelhető.</p>
+          <a class="brand-link" href="#valaszto">Szólj, ha megérkezik <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="gyik" class="faq-section" aria-labelledby="faqTitle">
+    <div class="container faq-wrap">
+      <div class="faq-head">
+        <p class="faq-label">KÉRDÉSEK</p>
+        <h2 id="faqTitle">Amit mindenki megkérdez.</h2>
+        <p class="faq-call">Nem találod a választ? Hívj minket: <a href="tel:+36000000000">[+36 XX XXX XXXX]</a></p>
+      </div>
+      <div class="faq" id="faq">
+        <div class="faq-item is-open">
+          <h3><button type="button" class="faq-q" id="faq-q1" aria-expanded="true" aria-controls="faq-a1"><span class="faq-i" aria-hidden="true">01</span><span class="faq-t">Kell szerelő a mobilklímához?</span><span class="faq-plus" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-a1" role="region" aria-labelledby="faq-q1"><div><p>Nem. Kicsomagolod, bedugod, a meleg levegő csövét kivezeted az ablakon. Kész. Ablaktömítő készletet is adunk hozzá.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="faq-q2" aria-expanded="false" aria-controls="faq-a2"><span class="faq-i" aria-hidden="true">02</span><span class="faq-t">Mi az a „kültéri egység nélküli” klíma?</span><span class="faq-plus" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-a2" role="region" aria-labelledby="faq-q2"><div><p>Olyan monoblokk klíma, ami a falra kerül, de nincs külső egysége. Két kis lyuk kell hozzá a falba. Jó választás, ha a ház homlokzatára nem tehetsz külső egységet.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="faq-q3" aria-expanded="false" aria-controls="faq-a3"><span class="faq-i" aria-hidden="true">03</span><span class="faq-t">Mekkora teljesítmény kell a szobámba?</span><span class="faq-plus" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-a3" role="region" aria-labelledby="faq-q3"><div><p>Ökölszabály: 20 m²-ig kb. 2,6 kW, 20–30 m²-re kb. 3,5 kW. Napos szobába vagy tetőtérbe válassz egy fokozattal erősebbet. A fenti választó ki is számolja neked.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq-a4"><span class="faq-i" aria-hidden="true">04</span><span class="faq-t">Mennyire hangos?</span><span class="faq-plus" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-a4" role="region" aria-labelledby="faq-q4"><div><p>A modelltől függ. Az adatlapon mindig megtalálod a zajszintet decibelben. Alváshoz válassz éjszakai üzemmóddal rendelkező gépet.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="faq-q5" aria-expanded="false" aria-controls="faq-a5"><span class="faq-i" aria-hidden="true">05</span><span class="faq-t">Mennyi idő alatt érkezik meg?</span><span class="faq-plus" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-a5" role="region" aria-labelledby="faq-q5"><div><p>Magyar raktárról szállítunk, általában [X] munkanapon belül nálad van.</p></div></div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="faq-q6" aria-expanded="false" aria-controls="faq-a6"><span class="faq-i" aria-hidden="true">06</span><span class="faq-t">Mi van, ha elromlik?</span><span class="faq-plus" aria-hidden="true"></span></button></h3>
+          <div class="faq-a" id="faq-a6" role="region" aria-labelledby="faq-q6"><div><p>[X] év garanciát adunk. Hívj vagy írj, és intézzük. Nem kell Olaszországgal levelezned.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="news" id="hirlevel" aria-labelledby="newsTitle">
+    <div class="container">
+      <div class="news-inner">
+        <div class="news-copy">
+          <p class="news-label">HÍRLEVÉL</p>
+          <h2 id="newsTitle">Értesülj elsőként az újdonságokról.</h2>
+          <p class="news-text">Új modellek, akciók és az Ulisse Eco érkezése közvetlenül a postaládádba.</p>
+        </div>
+        <div class="news-side" aria-live="polite">
+          <form class="news-form" id="newsForm" novalidate>
+            <label class="news-field-label" for="newsEmail">E-mail cím</label>
+            <div class="news-row">
+              <input class="news-input" id="newsEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="te@email.hu" required aria-describedby="newsEmailErr">
+              <button class="news-submit" type="submit">Feliratkozom <span aria-hidden="true">→</span></button>
+            </div>
+            <p class="news-error" id="newsEmailErr"></p>
+            <label class="news-check">
+              <input type="checkbox" id="newsConsent" name="consent" required aria-describedby="newsConsentErr">
+              <span>Elolvastam és elfogadom az <a href="#">adatkezelési tájékoztatót</a>.</span>
+            </label>
+            <p class="news-error" id="newsConsentErr"></p>
+          </form>
+          <p class="news-success" id="newsSuccess" hidden>Köszönjük! Küldtünk egy megerősítő e-mailt.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img class="footer-logo" src="assets/argo-logo.png" alt="Argo – improve your life" width="281" height="205">
+      <p>Az olasz Argoclima hivatalos magyar oldala.</p>
+    </div>
+    <div>
+      <h4>Klímák</h4>
+      <a href="#termekek">Hűtő</a>
+      <a href="#termekek">Hűtő-fűtő</a>
+      <a href="#termekek">Kültéri egység nélkül</a>
+      <a href="https://xxl-klima.hu/argoclima" target="_blank" rel="noopener">Webshop</a>
+    </div>
+    <div>
+      <h4>Segítség</h4>
+      <a href="#valaszto">Melyik való neked?</a>
+      <a href="#gyik">Gyakori kérdések</a>
+      <a href="#">Szállítás és garancia</a>
+      <a href="#">Adatkezelés</a>
+    </div>
+    <div>
+      <h4>Kapcsolat</h4>
+      <a href="tel:+36000000000">[+36 XX XXX XXXX]</a>
+      <a href="mailto:info@argoclima.hu">[info@argoclima.hu]</a>
+      <span>[Cím helye]</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Argoclima Magyarország</span>
+      <a href="#">ÁSZF</a>
+      <a href="#">Impresszum</a>
+    </div>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="site.js"></script>
+<script src="cart.js"></script>
+<script src="catalog.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

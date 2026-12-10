@@ -1,0 +1,5 @@
+# Apache: every /termek/<slug> address is served by the single product template.
+# (product.js reads the slug from the address.) Other hosts need the same rewrite.
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^termek/[^/]+/?$ termek/index.html [L]

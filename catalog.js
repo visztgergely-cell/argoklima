@@ -1,0 +1,123 @@
+/* =====================================================================
+   Shared product helpers: data loading, formatting and the product card.
+   Data: /products.json (the single source). API: window.ArgoCatalog
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  var TYPE_NAMES = { 'huto': 'Hűtő', 'huto-futo': 'Hűtő-fűtő', 'kulteri-nelkul': 'Kültéri egység nélkül' };
+  var loading = null;
+
+  function load() {
+    if (!loading) {
+      loading = fetch('/products.json')
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function (data) { return data.products; });
+    }
+    return loading;
+  }
+
+  function formatHuf(n) {
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+  }
+  function formatKw(n) {
+    return String(n).replace('.', ',');
+  }
+  // products.json stores paths relative to the site root
+  function asset(path) {
+    return /^(https?:)?\//.test(path) ? path : '/' + path;
+  }
+  // /termek/<slug>; the slug is the same as the product id
+  function productUrl(p) {
+    return '/termek/' + encodeURIComponent(p.slug || p.id);
+  }
+
+  function productCard(p) {
+    var url = productUrl(p);
+    var card = document.createElement('article');
+    card.className = 'product';
+    card.dataset.type = p.type;
+
+    var well = document.createElement('a');
+    well.className = 'product-well';
+    well.href = url;
+    well.tabIndex = -1;                      // "Részletek" is the keyboard target
+    well.setAttribute('aria-hidden', 'true');
+    var img = document.createElement('img');
+    img.src = asset(p.image);
+    img.alt = '';
+    img.loading = 'lazy';
+    well.appendChild(img);
+
+    var body = document.createElement('div');
+    body.className = 'product-body';
+    body.innerHTML =
+      '<p class="product-kw"><b></b><span>kW</span></p>' +
+      '<h3 class="product-name"></h3>' +
+      '<p class="product-desc"></p>' +
+      '<ul class="product-specs"></ul>' +
+      '<div class="product-foot">' +
+        '<p class="product-price"><b></b><small>Ft-tól</small></p>' +
+        '<p class="product-stock"></p>' +
+        '<div class="product-actions">' +
+          '<a class="product-more">Részletek <span aria-hidden="true">→</span></a>' +
+          '<button type="button" class="product-cart">Kosárba</button>' +
+        '</div>' +
+      '</div>';
+    body.querySelector('.product-kw b').textContent = formatKw(p.coolingKw);
+    body.querySelector('.product-kw').setAttribute('aria-label', formatKw(p.coolingKw) + ' kW hűtés');
+    body.querySelector('.product-name').textContent = p.name;
+    body.querySelector('.product-desc').textContent = p.description || '';
+    var specs = body.querySelector('.product-specs');
+    (p.specs || []).forEach(function (s) {
+      var li = document.createElement('li');
+      li.textContent = s;
+      specs.appendChild(li);
+    });
+    body.querySelector('.product-price b').textContent = formatHuf(p.price);
+    if (p.priceOriginal) {
+      var was = document.createElement('s');
+      was.textContent = formatHuf(p.priceOriginal) + ' Ft';
+      body.querySelector('.product-price').appendChild(was);
+    }
+    body.querySelector('.product-stock').textContent = p.availability || '';
+    var more = body.querySelector('.product-more');
+    more.href = url;
+    more.setAttribute('aria-label', 'Részletek: ' + p.name);
+    var cart = body.querySelector('.product-cart');
+    if (p.available === false) {             // not orderable yet: a label instead of the cart button
+      var soon = document.createElement('span');
+      soon.className = 'product-soon';
+      soon.textContent = 'Még nem elérhető';
+      cart.replaceWith(soon);
+    } else {
+      cart.setAttribute('aria-label', 'Kosárba: ' + p.name);
+      if (window.ArgoCart) window.ArgoCart.prepareButton(cart);   // checkmark + live region ready before the first click
+      cart.addEventListener('click', function () {
+        if (!window.ArgoCart) return;
+        window.ArgoCart.addFrom(p, 1, cart);
+      });
+    }
+
+    // the whole card opens the product page (links and the cart button keep their own action)
+    card.addEventListener('click', function (e) {
+      if (e.target.closest('a, button')) return;
+      if (window.getSelection && String(window.getSelection())) return;   // let people select text
+      window.location.href = url;
+    });
+
+    card.appendChild(well);
+    card.appendChild(body);
+    return card;
+  }
+
+  window.ArgoCatalog = {
+    load: load,
+    typeName: function (t) { return TYPE_NAMES[t] || t; },
+    formatHuf: formatHuf,
+    formatKw: formatKw,
+    asset: asset,
+    productUrl: productUrl,
+    productCard: productCard
+  };
+})();
