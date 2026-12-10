@@ -1141,7 +1141,7 @@ p { margin: 0; }
 /* placeholder paragraphs: clearly unfinished until the real text arrives */
 .legal > .legal-ph { padding: 12px 16px; border-left: 2px solid var(--blue); background: rgba(19, 32, 43, .04); color: var(--muted); }
 
-/* "Szállítás és garancia": numbered sections (number left on desktop, stacked on phones) */
+/* Numbered sections (Szállítás és garancia, Adatkezelés): number left on desktop, stacked on phones */
 .ship-sec { display: grid; gap: 8px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--rule); }
 .ship h1 + .ship-sec { margin-top: 48px; }
 .ship-num { padding-top: 7px; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -1160,6 +1160,16 @@ p { margin: 0; }
 .ship-ph-block { display: block; margin-top: 14px; padding: 12px 16px; border-left: 2px solid var(--blue); background: rgba(19, 32, 43, .04); font-size: 17px; }
 @media (min-width: 700px) {
   .ship-sec { grid-template-columns: 72px minmax(0, 1fr); gap: 0; }
+}
+/* label / value rows (Adatkezelés: the controller's details, cookie types) */
+.info-dl { margin: 14px 0 0; }
+.info-dl > div { display: grid; grid-template-columns: 10rem minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--rule); font-size: 17px; line-height: 1.6; }
+.info-dl > div:first-child { padding-top: 0; border-top: 0; }
+.info-dl dt { padding-top: 1px; font-size: 15px; color: var(--muted); }
+.info-dl dd { margin: 0; color: var(--navy); }
+.info-dl a { text-underline-offset: 3px; }
+@media (max-width: 479px) {
+  .info-dl > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 
 /* ============ Sticky menu (fixed in its header position) ============ */

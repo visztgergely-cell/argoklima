@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adatkezelés – Argoclima Magyarország</title>
+  <title>Adatkezelési tájékoztató – Argoclima Magyarország</title>
   <link rel="icon" href="../assets/argo-logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,34 +37,88 @@
 <!-- Cart pill: fixed to the top right corner while scrolling, kept outside the header -->
 <a class="cart-link cart-fixed" href="../kosar/" aria-label="Kosár, 0 termék"><span class="cart-label">Kosár</span><span class="cart-count" aria-hidden="true">0</span></a>
 
-<!-- Info page template (Szállítás és garancia, Adatkezelés, ÁSZF, Impresszum): replace every [Szöveg helye] paragraph -->
+<!-- Adatkezelési tájékoztató: same numbered sections as Szállítás és garancia; replace every [... helye] placeholder -->
 <main id="main" class="container legal-main">
-  <article class="legal">
+  <article class="legal ship">
     <a class="legal-back" href="../"><span aria-hidden="true">←</span> Vissza a főoldalra</a>
-    <h1>Adatkezelés</h1>
-    <p class="legal-meta">Hatályos: [dátum]</p>
-    <p class="legal-lead">Milyen adataidat kezeljük, mire használjuk őket, és milyen jogaid vannak.</p>
+    <h1>Adatkezelési tájékoztató</h1>
+    <p class="legal-meta">Hatályos: <span class="ship-ph">[dátum helye]</span></p>
 
-    <h2>Az adatkezelő</h2>
-    <p class="legal-ph">[Szöveg helye] – a cég neve, székhelye, cégjegyzékszáma és elérhetősége.</p>
+    <section class="ship-sec" aria-labelledby="pv-controller">
+      <span class="ship-num" aria-hidden="true">01</span>
+      <div class="ship-body">
+        <h2 id="pv-controller">Az adatkezelő</h2>
+        <dl class="info-dl">
+          <div><dt>Név</dt><dd>XXL KLÍMA Kft</dd></div>
+          <div><dt>Székhely</dt><dd>1184 Budapest, Hengersor u. 38.</dd></div>
+          <div><dt>Telephely</dt><dd>8600 Siófok, Vámház utca 4.</dd></div>
+          <div><dt>Telefon</dt><dd><a href="tel:+36209922600">+36 20 992 2600</a></dd></div>
+          <div><dt>E-mail</dt><dd><a href="mailto:info@xxl-klima.hu">info@xxl-klima.hu</a></dd></div>
+          <div><dt>Adószám</dt><dd><span class="ship-ph">[Adószám helye]</span></dd></div>
+        </dl>
+      </div>
+    </section>
 
-    <h2>Milyen adatokat kezelünk</h2>
-    <p class="legal-ph">[Szöveg helye] – rendelés, hírlevél-feliratkozás és kapcsolatfelvétel során megadott adatok.</p>
+    <section class="ship-sec" aria-labelledby="pv-data">
+      <span class="ship-num" aria-hidden="true">02</span>
+      <div class="ship-body">
+        <h2 id="pv-data">Milyen adatokat kezelünk és miért</h2>
+        <p class="ship-ph ship-ph-block">[Szöveg helye] – pl. rendelési, kapcsolattartási és számlázási adatok.</p>
+      </div>
+    </section>
 
-    <h2>Mire használjuk az adatokat</h2>
-    <p class="legal-ph">[Szöveg helye] – az adatkezelés célja és jogalapja.</p>
+    <section class="ship-sec" aria-labelledby="pv-basis">
+      <span class="ship-num" aria-hidden="true">03</span>
+      <div class="ship-body">
+        <h2 id="pv-basis">Az adatkezelés jogalapja</h2>
+        <p class="ship-ph ship-ph-block">[Szöveg helye]</p>
+      </div>
+    </section>
 
-    <h2>Meddig őrizzük</h2>
-    <p class="legal-ph">[Szöveg helye] – az egyes adatok megőrzési ideje.</p>
+    <section class="ship-sec" aria-labelledby="pv-retention">
+      <span class="ship-num" aria-hidden="true">04</span>
+      <div class="ship-body">
+        <h2 id="pv-retention">Az adatok megőrzési ideje</h2>
+        <p class="ship-ph ship-ph-block">[Szöveg helye]</p>
+      </div>
+    </section>
 
-    <h2>Kinek adjuk át</h2>
-    <p class="legal-ph">[Szöveg helye] – futárszolgálat, fizetési szolgáltató, tárhelyszolgáltató és más adatfeldolgozók.</p>
+    <section class="ship-sec" aria-labelledby="pv-processors">
+      <span class="ship-num" aria-hidden="true">05</span>
+      <div class="ship-body">
+        <h2 id="pv-processors">Adatfeldolgozók (szállítók, fizetési szolgáltató)</h2>
+        <p class="ship-ph ship-ph-block">[Szöveg helye]</p>
+      </div>
+    </section>
 
-    <h2>Sütik</h2>
-    <p class="legal-ph">[Szöveg helye] – milyen sütiket használ az oldal (pl. a kosár a böngészőben tárolódik).</p>
+    <section class="ship-sec" aria-labelledby="pv-cookies">
+      <span class="ship-num" aria-hidden="true">06</span>
+      <div class="ship-body">
+        <h2 id="pv-cookies">Sütik (cookie-k)</h2>
+        <dl class="info-dl">
+          <div><dt>Szükséges</dt><dd><span class="ship-ph">[Leírás helye]</span></dd></div>
+          <div><dt>Marketing</dt><dd><span class="ship-ph">[Leírás helye]</span></dd></div>
+          <div><dt>Analitika</dt><dd><span class="ship-ph">[Leírás helye]</span></dd></div>
+          <div><dt>Személyre szabás</dt><dd><span class="ship-ph">[Leírás helye]</span></dd></div>
+        </dl>
+      </div>
+    </section>
 
-    <h2>A jogaid</h2>
-    <p class="legal-ph">[Szöveg helye] – hozzáférés, helyesbítés, törlés, tiltakozás, panasz a NAIH-nál.</p>
+    <section class="ship-sec" aria-labelledby="pv-rights">
+      <span class="ship-num" aria-hidden="true">07</span>
+      <div class="ship-body">
+        <h2 id="pv-rights">Az érintettek jogai</h2>
+        <p class="ship-ph ship-ph-block">[Szöveg helye]</p>
+      </div>
+    </section>
+
+    <section class="ship-sec" aria-labelledby="pv-remedy">
+      <span class="ship-num" aria-hidden="true">08</span>
+      <div class="ship-body">
+        <h2 id="pv-remedy">Jogorvoslat</h2>
+        <p class="ship-ph ship-ph-block">[Szöveg helye]</p>
+      </div>
+    </section>
   </article>
 </main>
 
