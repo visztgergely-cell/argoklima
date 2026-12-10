@@ -1141,6 +1141,27 @@ p { margin: 0; }
 /* placeholder paragraphs: clearly unfinished until the real text arrives */
 .legal > .legal-ph { padding: 12px 16px; border-left: 2px solid var(--blue); background: rgba(19, 32, 43, .04); color: var(--muted); }
 
+/* "Szállítás és garancia": numbered sections (number left on desktop, stacked on phones) */
+.ship-sec { display: grid; gap: 8px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--rule); }
+.ship h1 + .ship-sec { margin-top: 48px; }
+.ship-num { padding-top: 7px; font-size: 12px; font-weight: 600; letter-spacing: .14em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.legal .ship-body h2 { margin: 0; padding: 0; border: 0; font-size: 24px; line-height: 1.25; }
+.ship-list { list-style: none; margin: 14px 0 0; padding: 0; }
+.ship-list li { padding: 12px 0; border-top: 1px solid var(--rule); font-size: 17px; line-height: 1.65; color: var(--text-2); }
+.ship-list li:first-child { padding-top: 0; border-top: 0; }
+.ship-list b { font-weight: 600; color: var(--navy); }
+.ship-table { width: 100%; margin-top: 18px; border-collapse: collapse; font-size: 17px; }
+.ship-table th, .ship-table td { padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-align: left; vertical-align: baseline; }
+.ship-table th { font-weight: 400; color: var(--text-2); }
+.ship-table td { padding-left: 16px; text-align: right; white-space: nowrap; font-family: var(--font-head); font-weight: 700; color: var(--navy); }
+.ship-table + .ship-list { margin-top: 16px; }
+/* placeholders: clearly unfinished until the real text arrives */
+.ship-ph { padding: 1px 6px; background: rgba(19, 32, 43, .06); color: var(--muted); }
+.ship-ph-block { display: block; margin-top: 14px; padding: 12px 16px; border-left: 2px solid var(--blue); background: rgba(19, 32, 43, .04); font-size: 17px; }
+@media (min-width: 700px) {
+  .ship-sec { grid-template-columns: 72px minmax(0, 1fr); gap: 0; }
+}
+
 /* ============ Sticky menu (fixed in its header position) ============ */
 /* Desktop: the nav pill stays where it is in the header row (20px from the top, centred). */
 .site-nav {

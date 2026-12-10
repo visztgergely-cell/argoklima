@@ -50,8 +50,11 @@
     label.querySelector('.co-option-price').textContent = priceText;
     return label;
   }
+  // shipping can depend on the order total (MPL tiers in checkout-config.js)
+  function shipPrice(o) { return CFG.shippingPrice(o, Cart.total()); }
+  function shipPriceText(o) { var p = shipPrice(o); return p ? money(p) + ' Ft' : 'Ingyenes'; }
   CFG.shipping.forEach(function (o, i) {
-    $('shippingOptions').appendChild(optionRow('shipping', o, i, o.price ? money(o.price) + ' Ft' : 'Ingyenes'));
+    $('shippingOptions').appendChild(optionRow('shipping', o, i, shipPriceText(o)));
   });
   CFG.payment.forEach(function (o, i) {
     $('paymentOptions').appendChild(optionRow('payment', o, i, o.fee ? '+' + money(o.fee) + ' Ft' : ''));
@@ -135,7 +138,8 @@
     var subtotal = Cart.total();
     var ship = chosen('shipping');
     var pay = chosen('payment');
-    return { subtotal: subtotal, ship: ship, pay: pay, total: subtotal + (ship.price || 0) + (pay.fee || 0) };
+    var shipCost = CFG.shippingPrice(ship, subtotal);
+    return { subtotal: subtotal, ship: ship, shipPrice: shipCost, pay: pay, total: subtotal + shipCost + (pay.fee || 0) };
   }
 
   function renderSummary() {
@@ -155,7 +159,11 @@
     });
     var t = totals();
     $('coSubtotal').textContent = money(t.subtotal);
-    $('coShipping').textContent = t.ship.label + ': ' + (t.ship.price ? money(t.ship.price) + ' Ft' : 'ingyenes');
+    $('coShipping').textContent = t.ship.label + ': ' + (t.shipPrice ? money(t.shipPrice) + ' Ft' : 'ingyenes');
+    $('shippingOptions').querySelectorAll('input').forEach(function (input) {
+      var o = CFG.shipping.find(function (x) { return x.id === input.value; });
+      if (o) input.closest('.co-option').querySelector('.co-option-price').textContent = shipPriceText(o);
+    });
     $('coFeeRow').hidden = !t.pay.fee;
     $('coFeeLabel').textContent = t.pay.label + ' díja';
     $('coFee').textContent = money(t.pay.fee || 0);
@@ -213,7 +221,7 @@
       },
       billingAddress: billing,
       shipping: {
-        id: t.ship.id, label: t.ship.label, note: t.ship.note, price: t.ship.price || 0,
+        id: t.ship.id, label: t.ship.label, note: t.ship.note, price: t.shipPrice,
         address: !t.ship.needsAddress ? null
           : $('s-same').checked ? billing
           : { zip: val('s-zip'), city: val('s-city'), street: val('s-street'), house: val('s-house') }

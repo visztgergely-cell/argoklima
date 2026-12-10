@@ -37,31 +37,69 @@
 <!-- Cart pill: fixed to the top right corner while scrolling, kept outside the header -->
 <a class="cart-link cart-fixed" href="../kosar/" aria-label="Kosár, 0 termék"><span class="cart-label">Kosár</span><span class="cart-count" aria-hidden="true">0</span></a>
 
-<!-- Info page template (Szállítás és garancia, Adatkezelés, ÁSZF, Impresszum): replace every [Szöveg helye] paragraph -->
+<!-- Szállítás és garancia: numbered sections; the shipping prices come from checkout-config.js (shipping-page.js) -->
 <main id="main" class="container legal-main">
-  <article class="legal">
+  <article class="legal ship">
     <a class="legal-back" href="../"><span aria-hidden="true">←</span> Vissza a főoldalra</a>
     <h1>Szállítás és garancia</h1>
-    <p class="legal-meta">Hatályos: [dátum]</p>
-    <p class="legal-lead">Hogyan és mennyi idő alatt érkezik meg a klímád, és mit teszünk, ha baj van vele.</p>
 
-    <h2>Szállítási idő</h2>
-    <p class="legal-ph">[Szöveg helye] – hány munkanap alatt érkezik meg a rendelés a magyar raktárból.</p>
+    <section class="ship-sec" aria-labelledby="ship-gls">
+      <span class="ship-num" aria-hidden="true">01</span>
+      <div class="ship-body">
+        <h2 id="ship-gls">GLS házhozszállítás</h2>
+        <ul class="ship-list">
+          <li>A csomagok a feladást követő munkanapon kiszállításra kerülnek.</li>
+          <li>Országos lefedettség: GLS HUB, 89 depó, több mint 2200 futár és 1700 átadópont (GLS CsomagPontok és GLS Automaták).</li>
+          <li>Szállítási költség: <b data-ship-price="gls">0 Ft</b>.</li>
+          <li>Átvétel lehetséges GLS CsomagPontokon és GLS Automatákban is.</li>
+        </ul>
+      </div>
+    </section>
 
-    <h2>Szállítási díjak</h2>
-    <p class="legal-ph">[Szöveg helye] – a házhoz szállítás és az utánvét díja, ingyenes szállítás feltétele.</p>
+    <section class="ship-sec" aria-labelledby="ship-mpl">
+      <span class="ship-num" aria-hidden="true">02</span>
+      <div class="ship-body">
+        <h2 id="ship-mpl">MPL házhozszállítás</h2>
+        <table class="ship-table">
+          <caption class="sr-only">MPL szállítási díjak a rendelési végösszeg szerint</caption>
+          <tbody data-ship-tiers="mpl">
+            <tr><th scope="row">0 – 100 000 Ft rendelési végösszegig</th><td>5 000 Ft</td></tr>
+            <tr><th scope="row">100 001 Ft felett</th><td>Ingyenes</td></tr>
+          </tbody>
+        </table>
+        <ul class="ship-list">
+          <li>Kiszállítási idő: <span class="ship-ph">[Kiszállítási idő helye]</span></li>
+        </ul>
+      </div>
+    </section>
 
-    <h2>Átvétel</h2>
-    <p class="legal-ph">[Szöveg helye] – hogyan zajlik a kiszállítás, mit nézz meg átvételkor.</p>
+    <section class="ship-sec" aria-labelledby="ship-pay">
+      <span class="ship-num" aria-hidden="true">03</span>
+      <div class="ship-body">
+        <h2 id="ship-pay">Fizetés</h2>
+        <ul class="ship-list">
+          <li>Bankkártyás fizetés a SimplePay rendszerén keresztül.</li>
+        </ul>
+      </div>
+    </section>
 
-    <h2>Garancia</h2>
-    <p class="legal-ph">[Szöveg helye] – hány év garancia jár, mire vonatkozik, mi kell hozzá (számla, jótállási jegy).</p>
+    <section class="ship-sec" aria-labelledby="ship-return">
+      <span class="ship-num" aria-hidden="true">04</span>
+      <div class="ship-body">
+        <h2 id="ship-return">Visszaküldés</h2>
+        <ul class="ship-list">
+          <li>A termék visszaküldésének címe: <b>8600 Siófok, Vámház utca 4.</b></li>
+        </ul>
+      </div>
+    </section>
 
-    <h2>Ha elromlik</h2>
-    <p class="legal-ph">[Szöveg helye] – kit hívj, hogyan intézzük a javítást vagy a cserét.</p>
-
-    <h2>Elállás és visszaküldés</h2>
-    <p class="legal-ph">[Szöveg helye] – a 14 napos elállási jog és a visszaküldés menete.</p>
+    <section class="ship-sec" aria-labelledby="ship-warranty">
+      <span class="ship-num" aria-hidden="true">05</span>
+      <div class="ship-body">
+        <h2 id="ship-warranty">Garancia</h2>
+        <p class="ship-ph ship-ph-block">[Garanciális információk helye]</p>
+      </div>
+    </section>
   </article>
 </main>
 
@@ -103,5 +141,7 @@
 </footer>
 <script src="../site.js"></script>
 <script src="../cart.js"></script>
+<script src="../checkout-config.js"></script>
+<script src="../shipping-page.js"></script>
 </body>
 </html>
