@@ -83,9 +83,9 @@
     body.querySelector('.product-kw b').textContent = formatKw(p.coolingKw);
     body.querySelector('.product-kw').setAttribute('aria-label', formatKw(p.coolingKw) + ' kW hűtés');
     body.querySelector('.product-name').textContent = p.name;
-    body.querySelector('.product-desc').textContent = p.description || '';
+    body.querySelector('.product-desc').textContent = p.summary || '';
     var specs = body.querySelector('.product-specs');
-    (p.specs || []).forEach(function (s) {
+    (p.highlights || []).forEach(function (s) {
       var li = document.createElement('li');
       li.textContent = s;
       specs.appendChild(li);

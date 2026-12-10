@@ -1,9 +1,11 @@
 /* =====================================================================
    Product page termek/?slug=<slug>. Data comes from products.json.
    Optional per-product fields it understands (all fall back to defaults):
-     gallery:         [{ src, alt, kind: "cutout" | "detail" | "scene" }]
-     longDescription: text for the "Leírás" tab (default: description)
-     tech:            [["Címke", "Érték"], ...] rows for "Műszaki adatok"
+     gallery:     [{ src, alt, kind: "cutout" | "detail" | "scene" }]
+     summary:     short text under the name (and the cards)
+     description: HTML for the "Leírás" tab (imported, already cleaned: p, h3, ul/ol, li, strong, em, br)
+     specs:       [{ label, value }] rows for "Műszaki adatok" (imported)
+   Empty description / specs show a muted placeholder.
    ===================================================================== */
 (function () {
   'use strict';
@@ -36,7 +38,7 @@
   function render(p, products) {
     document.title = p.name + ' – Argoclima Magyarország';
     var meta = document.querySelector('meta[name="description"]');
-    if (meta && p.description) meta.content = p.description;
+    if (meta && p.summary) meta.content = p.summary;
 
     var page = $('pdp');
     page.dataset.type = p.type;
@@ -44,7 +46,7 @@
     $('pdpType').textContent = C.typeName(p.type);
     $('pdpName').textContent = p.name;
     $('pdpKw').querySelector('b').textContent = C.formatKw(p.coolingKw);
-    $('pdpDesc').textContent = p.description || '';
+    $('pdpDesc').textContent = p.summary || '';
     $('pdpPrice').querySelector('b').textContent = C.formatHuf(p.price);
     if (p.priceOriginal) {
       $('pdpWas').hidden = false;
@@ -52,7 +54,8 @@
       $('pdpWas').querySelector('s').textContent = C.formatHuf(p.priceOriginal) + ' Ft';
     }
     $('pdpStock').textContent = p.availability ? 'Elérhetőség: ' + p.availability : '';
-    $('pdpLongDesc').textContent = p.longDescription || p.description || '';
+    if (p.description) $('pdpLongDesc').innerHTML = p.description;   // our own committed, cleaned HTML
+    else $('pdpLongDesc').innerHTML = '<p class="pdp-ph">[Leírás helye]</p>';
     $('barPrice').textContent = C.formatHuf(p.price);
     $('barName').textContent = p.name;
 
@@ -171,32 +174,24 @@
   }
 
   /* ---------- Technical data ---------- */
-  function specRows(p) {
-    if (Array.isArray(p.tech) && p.tech.length) return p.tech;
-    var specs = p.specs || [];
-    var find = function (re) { var s = specs.find(function (x) { return re.test(x); }); return s ? s.match(re) : null; };
-    var rows = [['Típus', C.typeName(p.type)], ['Hűtőteljesítmény', C.formatKw(p.coolingKw) + ' kW']];
-    var heat = find(/^Fűtés (.+)$/);
-    if (heat) rows.push(['Fűtőteljesítmény', heat[1]]);
-    else if (p.type === 'huto') rows.push(['Fűtés', 'Nincs, csak hűt']);
-    var room = find(/^(.*m².*)$/);
-    if (room) rows.push(['Ajánlott helyiségméret', room[1]]);
-    if (find(/^Inverter$/)) rows.push(['Inverter', 'Igen']);
-    if (find(/^Wifi$/)) rows.push(['Wifi vezérlés', 'Igen']);
-    var energy = find(/^(\S+) energiaosztály$/);
-    if (energy) rows.push(['Energiaosztály', energy[1]]);
-    if (p.availability) rows.push(['Elérhetőség', p.availability]);
-    return rows;
-  }
   function buildSpecs(p) {
     var body = $('specRows');
-    specRows(p).forEach(function (r) {
+    var rows = Array.isArray(p.specs) ? p.specs : [];
+    if (!rows.length) {
+      var table = body.closest('table');
+      var ph = document.createElement('p');
+      ph.className = 'pdp-ph';
+      ph.textContent = '[Adatok helye]';
+      table.parentNode.replaceChild(ph, table);
+      return;
+    }
+    rows.forEach(function (r) {
       var tr = document.createElement('tr');
       var th = document.createElement('th');
       th.scope = 'row';
-      th.textContent = r[0];
+      th.textContent = r.label;
       var td = document.createElement('td');
-      td.textContent = r[1];
+      td.textContent = r.value;
       tr.appendChild(th);
       tr.appendChild(td);
       body.appendChild(tr);

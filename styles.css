@@ -834,6 +834,16 @@ p { margin: 0; }
 .tab-panel { padding: 32px 0 0; max-width: 68ch; font-size: 17px; line-height: 1.6; color: var(--text-2); }
 .tab-panel:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; }
 .tab-panel p + p { margin-top: 12px; }
+/* imported description: plain paragraphs, subheads and lists in the site's own type */
+.pdp-longdesc > * + * { margin-top: 14px; }
+.pdp-longdesc h3 { margin-top: 32px; font-size: 22px; line-height: 1.25; color: var(--navy); }
+.pdp-longdesc ul, .pdp-longdesc ol { padding-left: 1.2em; }
+.pdp-longdesc ul { list-style: disc; }
+.pdp-longdesc ol { list-style: decimal; }
+.pdp-longdesc li + li { margin-top: 8px; }
+.pdp-longdesc li::marker { color: var(--muted); }
+.pdp-longdesc strong { font-weight: 600; color: var(--navy); }
+.pdp-ph { color: var(--muted); }
 .spec-table { width: 100%; max-width: 720px; border-collapse: collapse; font-size: 16px; }
 .spec-table th, .spec-table td { padding: 14px 16px 14px 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .spec-table tr:first-child th, .spec-table tr:first-child td { border-top: 1px solid var(--rule); }
