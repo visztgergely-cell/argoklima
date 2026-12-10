@@ -1,6 +1,6 @@
 ﻿# =====================================================================
 #  One-time import: product descriptions ("Részletek" tab) and technical
-#  data ("Adatok" tab) from https://xxl-klima.hu/argoclima into
+#  data ("Adatok" tab, plus the noise level from the page's summary boxes when the tab has none) from https://xxl-klima.hu/argoclima into
 #  products.json as `description` (cleaned HTML) and `specs`
 #  ([{ label, value }]). The site itself stays static: it only reads the
 #  committed products.json.
@@ -80,6 +80,28 @@ function Convert-Specs([string]$h) {
   , $rows.ToArray()
 }
 
+# Noise level: the "Adatok" row ("Hangerő", or any Hangnyomás / Hangteljesítmény / Zajszint row) if there
+# is one, otherwise the summary box at the top of the page ("Hangerő 54 dB"). Original label and value.
+# The noise rows go right after the power rows (Hűtő-/Fűtőteljesítmény). No value on the page -> no row.
+function Add-Noise([object[]]$specs, [string]$page) {
+  $isNoise = { param($r) $r.label -match '(?i)hangerő|hangnyomás|hangteljesítmény|zajszint' -or $r.value -match '\bdB\b' }
+  $noise = @($specs | Where-Object { & $isNoise $_ })
+  $rest  = @($specs | Where-Object { -not (& $isNoise $_) })
+  if (-not $noise.Count) {
+    $boxes = [regex]::Matches($page, '(?is)<div class="small-text">\s*(.*?)\s*</div>\s*<div class="large-text">\s*(.*?)\s*</div>')
+    foreach ($b in $boxes) {
+      $l = Get-Text $b.Groups[1].Value; $v = Get-Text $b.Groups[2].Value
+      if ($l -match '(?i)hangerő|hangnyomás|hangteljesítmény|zajszint' -and $v -match '\d') { $noise += [pscustomobject][ordered]@{ label = $l; value = $v } }
+    }
+  }
+  if (-not $noise.Count) { return , $rest }
+  $at = -1
+  for ($i = 0; $i -lt $rest.Count; $i++) { if ($rest[$i].label -match '(?i)teljesítmény') { $at = $i } }
+  $out = @(); for ($i = 0; $i -lt $rest.Count; $i++) { $out += $rest[$i]; if ($i -eq $at) { $out += $noise } }
+  if ($at -lt 0) { $out += $noise }
+  , $out
+}
+
 # ---------- JSON out, same layout as the hand-written file ----------
 function ConvertTo-JsonString([string]$s) {
   $sb = New-Object Text.StringBuilder '"'
@@ -135,7 +157,7 @@ foreach ($url in $links) {
   if (-not $hit) { $unmatched += $name; Write-Host "no match, skipped: $name"; continue }
   $p = $hit.product
   $desc = Convert-Description (Get-Pane $page 'pane-details')
-  $specs = Convert-Specs (Get-Pane $page 'pane-data')
+  $specs = Add-Noise (Convert-Specs (Get-Pane $page 'pane-data')) $page
   foreach ($f in @(@('description', $desc), @('specs', $specs))) {
     if ($p.PSObject.Properties[$f[0]]) { $p.($f[0]) = $f[1] } else { $p | Add-Member -NotePropertyName $f[0] -NotePropertyValue $f[1] }
   }
