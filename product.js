@@ -222,6 +222,8 @@
       form.textContent = '';                 // the form stays: the sticky bar watches its position
       form.appendChild(soon());
       $('barCart').replaceWith(soon());
+      var stock = document.querySelector('.buy-perks [data-perk="stock"]');   // "Raktárról" isn't true yet
+      if (stock) stock.remove();
       return;
     }
     var qty = $('qty');

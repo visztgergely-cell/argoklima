@@ -183,7 +183,10 @@
     el('statArea').textContent = r ? fmt(r.area, 1) + ' m²' : '–';
     el('statKw').textContent = r ? fmt(r.required, 1) + ' kW' : '–';
     el('statType').textContent = main ? ArgoCatalog.typeName(main.type) : '–';
-    el('statPrice').textContent = main ? ArgoCatalog.formatHuf(main.price) + ' Ft' : '–';
+    // a price only for something you can buy; the "Most kapható" card next to it shows the buyable one
+    var soon = !!main && main.available === false;
+    el('statPrice').textContent = !main ? '–' : soon ? 'Még nem elérhető' : ArgoCatalog.formatHuf(main.price) + ' Ft';
+    el('statPrice').classList.toggle('is-soon', soon);
   }
 
   function renderNote(r) {

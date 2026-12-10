@@ -296,6 +296,7 @@ p { margin: 0; }
 .conf-stats > div:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, .14); }
 .conf-stats dt { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #8FA3B6; }
 .conf-stats dd { margin: 8px 0 0; font-family: var(--font-head); font-size: 20px; font-weight: 700; line-height: 1.2; }
+.conf-stats dd.is-soon { font-family: inherit; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #A9B8C6; line-height: 1.4; }
 
 /* Right: questions (on phones/tablets the questions come first, the result under them) */
 .conf-right { display: flex; flex-direction: column; }
