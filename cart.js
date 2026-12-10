@@ -11,7 +11,11 @@
   'use strict';
 
   var KEY = 'argo-cart-v1';
-  var CART_URL = '/kosar/';
+  // the cart page, next to this script ("/kosar/" locally, "/argoklima/kosar/" on GitHub Pages)
+  var CART_URL = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    return (s ? s.replace(/[^\/]*([?#].*)?$/, '') : new URL('./', location.href).href) + 'kosar/';
+  })();
   var MAX_QTY = 99;
   var listeners = [];
 

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Termék – Argoclima Magyarország</title>
+  <meta name="description" content="Argoclima klíma részletes adatai, ára és szállítási információi.">
+  <link rel="icon" href="../assets/argo-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<!-- One template for every product: /termek/<slug> is served by this file
+     (see .htaccess; the slug is read from the address in product.js). -->
+<body class="pdp-body">
+
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+
+<header class="site-header is-solid">
+  <a href="../" class="logo" aria-label="Argo – improve your life, főoldal"><img src="../assets/argo-logo.png" alt="Argo – improve your life" width="281" height="205"></a>
+  <nav id="site-nav" class="site-nav" aria-label="Fő navigáció">
+    <a href="../">Főoldal</a>
+    <a href="../#termekek">Kategóriák</a>
+    <a href="../#valaszto">Melyik való neked?</a>
+    <a class="on" href="../#kinalat">Termékek</a>
+    <a href="../#gyik">GYIK</a>
+    <a href="../#hirlevel">Hírlevél</a>
+  </nav>
+  <div class="header-actions">
+    <span class="cart-spot" aria-hidden="true"></span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menü</span>
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Cart pill: fixed to the top right corner while scrolling, kept outside the header -->
+<a class="cart-link cart-fixed" href="../kosar/" aria-label="Kosár, 0 termék"><span class="cart-label">Kosár</span><span class="cart-count" aria-hidden="true">0</span></a>
+
+<main id="main" class="pdp-main">
+
+  <!-- Product (filled in by product.js) -->
+  <div class="container" id="pdp" hidden>
+    <nav class="pdp-crumbs" aria-label="Morzsamenü">
+      <a href="../">Főoldal</a><span aria-hidden="true">/</span><a href="../#kinalat">Termékek</a><span aria-hidden="true">/</span><span aria-current="page" id="crumbName"></span>
+    </nav>
+
+    <div class="pdp">
+      <!-- Gallery: main image + thumbnails; a swipe strip on phones -->
+      <section class="gallery" aria-label="Képek">
+        <div class="gallery-track" id="galleryTrack" tabindex="0" aria-label="Képek, lapozható"></div>
+        <p class="gallery-counter" id="galleryCounter" aria-hidden="true"></p>
+        <div class="gallery-thumbs" id="galleryThumbs" role="group" aria-label="Kép kiválasztása"></div>
+      </section>
+
+      <!-- Buy panel (sticky on desktop) -->
+      <section class="buy" aria-labelledby="pdpName">
+        <p class="buy-type" id="pdpType"></p>
+        <h1 class="buy-name" id="pdpName"></h1>
+        <p class="buy-kw" id="pdpKw"><b></b><span>kW hűtés</span></p>
+        <p class="buy-desc" id="pdpDesc"></p>
+
+        <div class="buy-price">
+          <p class="buy-amount" id="pdpPrice"><b></b><span>Ft</span></p>
+          <p class="buy-was" id="pdpWas" hidden></p>
+          <p class="buy-vat">Az ár az áfát tartalmazza.</p>
+          <p class="buy-stock" id="pdpStock"></p>
+        </div>
+
+        <form class="buy-form" id="buyForm">
+          <div class="stepper">
+            <button type="button" class="stepper-btn" data-step="-1" aria-label="Eggyel kevesebb">−</button>
+            <input class="stepper-input" id="qty" name="qty" type="number" inputmode="numeric" min="1" max="99" value="1" aria-label="Mennyiség">
+            <button type="button" class="stepper-btn" data-step="1" aria-label="Eggyel több">+</button>
+          </div>
+          <button type="submit" class="buy-cart">Kosárba</button>
+        </form>
+
+        <!-- Placeholders: edit these three lines freely -->
+        <ul class="buy-perks">
+          <li>Munkanapos szállítás</li>
+          <li>Magyar garancia</li>
+          <li>Raktárról</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- Details tabs -->
+    <section class="pdp-tabs" aria-label="Termékinformációk">
+      <div class="tablist" role="tablist" aria-label="Termékinformációk">
+        <button type="button" role="tab" class="tab-btn" id="tab-leiras" aria-controls="panel-leiras" aria-selected="true">Leírás</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-adatok" aria-controls="panel-adatok" aria-selected="false" tabindex="-1">Műszaki adatok</button>
+        <button type="button" role="tab" class="tab-btn" id="tab-szallitas" aria-controls="panel-szallitas" aria-selected="false" tabindex="-1">Szállítás és garancia</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-leiras" aria-labelledby="tab-leiras" tabindex="0">
+        <p id="pdpLongDesc"></p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-adatok" aria-labelledby="tab-adatok" tabindex="0" hidden>
+        <table class="spec-table">
+          <caption class="sr-only">Műszaki adatok</caption>
+          <tbody id="specRows"></tbody>
+        </table>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-szallitas" aria-labelledby="tab-szallitas" tabindex="0" hidden>
+        <!-- Placeholder text, same facts as the FAQ on the homepage -->
+        <p>Magyar raktárról szállítunk, általában [X] munkanapon belül nálad van.</p>
+        <p>[X] év garanciát adunk. Hívj vagy írj, és intézzük. Nem kell Olaszországgal levelezned.</p>
+      </div>
+    </section>
+
+    <!-- Similar models -->
+    <section class="similar" aria-labelledby="similarTitle">
+      <h2 class="similar-title" id="similarTitle">Hasonló modellek</h2>
+      <div class="catalog-grid similar-grid" id="similarGrid"></div>
+    </section>
+  </div>
+
+  <!-- Unknown slug -->
+  <div class="container pdp-missing" id="pdpMissing" hidden>
+    <h1>Ez a termék nem található</h1>
+    <p>Lehet, hogy elírás van a címben, vagy a termék már nincs a kínálatban.</p>
+    <a class="brand-link" href="../#kinalat">Vissza a termékekhez <span aria-hidden="true">→</span></a>
+  </div>
+
+  <!-- Sticky "Kosárba": a bottom bar on phones; on desktop a block pinned to the top right corner, shown once the
+       buy panel's own button has scrolled out of view -->
+  <div class="buy-bar" id="buyBar" hidden>
+    <div class="buy-bar-inner">
+      <p class="buy-bar-name" id="barName"></p>
+      <p class="buy-bar-price"><b id="barPrice"></b> Ft</p>
+      <button type="button" class="buy-cart" id="barCart">Kosárba</button>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER (same as the homepage) -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img class="footer-logo" src="../assets/argo-logo.png" alt="Argo – improve your life" width="281" height="205">
+      <p>Az olasz Argoclima hivatalos magyar oldala.</p>
+    </div>
+    <div>
+      <h4>Klímák</h4>
+      <a href="../#termekek">Hűtő</a>
+      <a href="../#termekek">Hűtő-fűtő</a>
+      <a href="../#termekek">Kültéri egység nélkül</a>
+      <a href="https://xxl-klima.hu/argoclima" target="_blank" rel="noopener">Webshop</a>
+    </div>
+    <div>
+      <h4>Segítség</h4>
+      <a href="../#valaszto">Melyik való neked?</a>
+      <a href="../#gyik">Gyakori kérdések</a>
+      <a href="#">Szállítás és garancia</a>
+      <a href="#">Adatkezelés</a>
+    </div>
+    <div>
+      <h4>Kapcsolat</h4>
+      <a href="tel:+36000000000">[+36 XX XXX XXXX]</a>
+      <a href="mailto:info@argoclima.hu">[info@argoclima.hu]</a>
+      <span>[Cím helye]</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Argoclima Magyarország</span>
+      <a href="#">ÁSZF</a>
+      <a href="#">Impresszum</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+<script src="../cart.js"></script>
+<script src="../catalog.js"></script>
+<script src="../product.js"></script>
+</body>
+</html>

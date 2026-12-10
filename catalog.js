@@ -1,6 +1,6 @@
 /* =====================================================================
    Shared product helpers: data loading, formatting and the product card.
-   Data: /products.json (the single source). API: window.ArgoCatalog
+   Data: products.json in the site base (the single source). API: window.ArgoCatalog
    ===================================================================== */
 (function () {
   'use strict';
@@ -8,9 +8,15 @@
   var TYPE_NAMES = { 'huto': 'Hűtő', 'huto-futo': 'Hűtő-fűtő', 'kulteri-nelkul': 'Kültéri egység nélkül' };
   var loading = null;
 
+  // Site base = the folder this script is served from ("/" locally, "/argoklima/" on GitHub Pages)
+  var BASE = (function () {
+    var s = document.currentScript && document.currentScript.src;
+    return s ? s.replace(/[^\/]*([?#].*)?$/, '') : new URL('./', location.href).href;
+  })();
+
   function load() {
     if (!loading) {
-      loading = fetch('/products.json')
+      loading = fetch(BASE + 'products.json')
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function (data) { return data.products; });
     }
@@ -23,13 +29,13 @@
   function formatKw(n) {
     return String(n).replace('.', ',');
   }
-  // products.json stores paths relative to the site root
+  // products.json stores paths relative to the site base
   function asset(path) {
-    return /^(https?:)?\//.test(path) ? path : '/' + path;
+    return /^(https?:)?\//.test(path) ? path : BASE + path;
   }
-  // /termek/<slug>; the slug is the same as the product id
+  // termek/?slug=<slug> (works on any static host, no rewrite needed); the slug is the product id
   function productUrl(p) {
-    return '/termek/' + encodeURIComponent(p.slug || p.id);
+    return BASE + 'termek/?slug=' + encodeURIComponent(p.slug || p.id);
   }
 
   function productCard(p) {
@@ -112,6 +118,7 @@
   }
 
   window.ArgoCatalog = {
+    base: BASE,
     load: load,
     typeName: function (t) { return TYPE_NAMES[t] || t; },
     formatHuf: formatHuf,

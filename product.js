@@ -1,5 +1,5 @@
 /* =====================================================================
-   Product page /termek/<slug>. Data comes from /products.json.
+   Product page termek/?slug=<slug>. Data comes from products.json.
    Optional per-product fields it understands (all fall back to defaults):
      gallery:         [{ src, alt, kind: "cutout" | "detail" | "scene" }]
      longDescription: text for the "Leírás" tab (default: description)

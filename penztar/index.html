@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pénztár – Argoclima Magyarország</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="../assets/argo-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="co-body">
+
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+
+<header class="site-header is-solid">
+  <a href="../" class="logo" aria-label="Argo – improve your life, főoldal"><img src="../assets/argo-logo.png" alt="Argo – improve your life" width="281" height="205"></a>
+  <nav id="site-nav" class="site-nav" aria-label="Fő navigáció">
+    <a href="../">Főoldal</a>
+    <a href="../#termekek">Kategóriák</a>
+    <a href="../#valaszto">Melyik való neked?</a>
+    <a href="../#kinalat">Termékek</a>
+    <a href="../#gyik">GYIK</a>
+    <a href="../#hirlevel">Hírlevél</a>
+  </nav>
+  <div class="header-actions">
+    <span class="cart-spot" aria-hidden="true"></span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menü</span>
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Cart pill: fixed to the top right corner while scrolling, kept outside the header -->
+<a class="cart-link cart-fixed" href="../kosar/" aria-label="Kosár, 0 termék"><span class="cart-label">Kosár</span><span class="cart-count" aria-hidden="true">0</span></a>
+
+<main id="main" class="container co-main">
+  <nav class="pdp-crumbs" aria-label="Morzsamenü">
+    <a href="../kosar/">Kosár</a><span aria-hidden="true">/</span><span aria-current="page">Pénztár</span>
+  </nav>
+  <h1 class="co-title">Pénztár</h1>
+
+  <div class="co-layout" id="coLayout" hidden>
+    <!-- Order form -->
+    <form class="co-form" id="coForm" novalidate>
+
+      <!-- 01 Adataid -->
+      <section class="co-step" aria-labelledby="step1">
+        <h2 class="co-step-title" id="step1"><span class="co-i" aria-hidden="true">01</span>Adataid</h2>
+        <div class="co-grid">
+          <div class="field span-2">
+            <label for="f-name">Teljes név</label>
+            <input id="f-name" name="name" autocomplete="name" required>
+            <p class="field-error" id="f-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-email">E-mail cím</label>
+            <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="te@email.hu" required>
+            <p class="field-error" id="f-email-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-phone">Telefonszám</label>
+            <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+36 30 123 4567" required>
+            <p class="field-error" id="f-phone-err"></p>
+          </div>
+        </div>
+
+        <label class="co-check">
+          <input type="checkbox" id="f-company" name="company" aria-controls="companyFields" aria-expanded="false">
+          <span>Cégként vásárolok</span>
+        </label>
+        <div class="co-grid co-reveal" id="companyFields" hidden>
+          <div class="field">
+            <label for="f-company-name">Cégnév</label>
+            <input id="f-company-name" name="companyName" autocomplete="organization" required>
+            <p class="field-error" id="f-company-name-err"></p>
+          </div>
+          <div class="field">
+            <label for="f-tax">Adószám</label>
+            <input id="f-tax" name="taxNumber" inputmode="numeric" placeholder="12345678-1-12" required>
+            <p class="field-error" id="f-tax-err"></p>
+          </div>
+        </div>
+
+        <fieldset class="co-address">
+          <legend>Számlázási cím</legend>
+          <div class="co-grid co-grid-address">
+            <div class="field">
+              <label for="b-zip">Irányítószám</label>
+              <input id="b-zip" name="billingZip" inputmode="numeric" autocomplete="billing postal-code" maxlength="4" required>
+              <p class="field-error" id="b-zip-err"></p>
+            </div>
+            <div class="field">
+              <label for="b-city">Település</label>
+              <input id="b-city" name="billingCity" autocomplete="billing address-level2" required>
+              <p class="field-error" id="b-city-err"></p>
+            </div>
+            <div class="field">
+              <label for="b-street">Utca</label>
+              <input id="b-street" name="billingStreet" autocomplete="billing address-line1" required>
+              <p class="field-error" id="b-street-err"></p>
+            </div>
+            <div class="field">
+              <label for="b-house">Házszám</label>
+              <input id="b-house" name="billingHouse" autocomplete="billing address-line2" placeholder="12/A, 3. em. 5." required>
+              <p class="field-error" id="b-house-err"></p>
+            </div>
+          </div>
+        </fieldset>
+      </section>
+
+      <!-- 02 Szállítás -->
+      <section class="co-step" aria-labelledby="step2">
+        <h2 class="co-step-title" id="step2"><span class="co-i" aria-hidden="true">02</span>Szállítás</h2>
+        <fieldset class="co-options" id="shippingOptions">
+          <legend class="sr-only">Szállítási mód</legend>
+        </fieldset>
+        <div id="shipAddressBlock" class="co-reveal">
+          <label class="co-check">
+            <input type="checkbox" id="s-same" name="shipSame" checked aria-controls="shipFields" aria-expanded="false">
+            <span>A szállítási cím megegyezik a számlázási címmel</span>
+          </label>
+          <fieldset class="co-address co-reveal" id="shipFields" hidden>
+            <legend>Szállítási cím</legend>
+            <div class="co-grid co-grid-address">
+              <div class="field">
+                <label for="s-zip">Irányítószám</label>
+                <input id="s-zip" name="shipZip" inputmode="numeric" autocomplete="shipping postal-code" maxlength="4" required>
+                <p class="field-error" id="s-zip-err"></p>
+              </div>
+              <div class="field">
+                <label for="s-city">Település</label>
+                <input id="s-city" name="shipCity" autocomplete="shipping address-level2" required>
+                <p class="field-error" id="s-city-err"></p>
+              </div>
+              <div class="field">
+                <label for="s-street">Utca</label>
+                <input id="s-street" name="shipStreet" autocomplete="shipping address-line1" required>
+                <p class="field-error" id="s-street-err"></p>
+              </div>
+              <div class="field">
+                <label for="s-house">Házszám</label>
+                <input id="s-house" name="shipHouse" autocomplete="shipping address-line2" required>
+                <p class="field-error" id="s-house-err"></p>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <!-- 03 Fizetés -->
+      <section class="co-step" aria-labelledby="step3">
+        <h2 class="co-step-title" id="step3"><span class="co-i" aria-hidden="true">03</span>Fizetés</h2>
+        <fieldset class="co-options" id="paymentOptions">
+          <legend class="sr-only">Fizetési mód</legend>
+        </fieldset>
+      </section>
+
+      <!-- Consent + submit -->
+      <div class="co-final">
+        <label class="co-check">
+          <input type="checkbox" id="f-terms" name="terms" required aria-describedby="f-terms-err">
+          <span>Elolvastam és elfogadom az <a href="#">ÁSZF-et</a> és az <a href="#">adatkezelési tájékoztatót</a>.</span>
+        </label>
+        <p class="field-error" id="f-terms-err"></p>
+        <button type="submit" class="co-submit" id="coSubmit">Megrendelés – fizetési kötelezettséggel jár</button>
+        <p class="field-error co-submit-error" id="coSubmitErr" role="alert"></p>
+      </div>
+    </form>
+
+    <!-- Order summary: sticky on desktop, collapsible on top on phones -->
+    <aside class="co-summary" id="coSummary" aria-labelledby="coSummaryTitle">
+      <button type="button" class="co-summary-toggle" id="coSummaryToggle" aria-expanded="false" aria-controls="coSummaryBody">
+        <span>Rendelés összesítő <small id="coToggleCount"></small></span>
+        <b><span id="coToggleTotal"></span> Ft</b>
+      </button>
+      <div class="co-summary-body" id="coSummaryBody">
+        <h2 class="cart-summary-title" id="coSummaryTitle">Rendelés összesítő</h2>
+        <ul class="co-lines" id="coLines"></ul>
+        <dl class="cart-sum">
+          <div><dt>Részösszeg</dt><dd><span id="coSubtotal"></span> Ft</dd></div>
+          <div><dt>Szállítás</dt><dd id="coShipping"></dd></div>
+          <div id="coFeeRow" hidden><dt id="coFeeLabel"></dt><dd><span id="coFee"></span> Ft</dd></div>
+          <div class="cart-sum-total"><dt>Összesen</dt><dd><b id="coTotal"></b> <span>Ft</span></dd></div>
+        </dl>
+        <p class="cart-vat">Az árak az áfát tartalmazzák.</p>
+        <a class="co-back" href="../kosar/">Kosár módosítása</a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Nothing to order -->
+  <div class="cart-empty" id="coEmpty" hidden>
+    <h2 class="co-empty-title">Üres a kosarad.</h2>
+    <p>A pénztárhoz előbb tegyél valamit a kosárba.</p>
+    <a class="brand-link" href="../#kinalat">Termékek megtekintése <span aria-hidden="true">→</span></a>
+  </div>
+</main>
+
+<!-- FOOTER (same as the homepage) -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img class="footer-logo" src="../assets/argo-logo.png" alt="Argo – improve your life" width="281" height="205">
+      <p>Az olasz Argoclima hivatalos magyar oldala.</p>
+    </div>
+    <div>
+      <h4>Klímák</h4>
+      <a href="../#termekek">Hűtő</a>
+      <a href="../#termekek">Hűtő-fűtő</a>
+      <a href="../#termekek">Kültéri egység nélkül</a>
+      <a href="https://xxl-klima.hu/argoclima" target="_blank" rel="noopener">Webshop</a>
+    </div>
+    <div>
+      <h4>Segítség</h4>
+      <a href="../#valaszto">Melyik való neked?</a>
+      <a href="../#gyik">Gyakori kérdések</a>
+      <a href="#">Szállítás és garancia</a>
+      <a href="#">Adatkezelés</a>
+    </div>
+    <div>
+      <h4>Kapcsolat</h4>
+      <a href="tel:+36000000000">[+36 XX XXX XXXX]</a>
+      <a href="mailto:info@argoclima.hu">[info@argoclima.hu]</a>
+      <span>[Cím helye]</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Argoclima Magyarország</span>
+      <a href="#">ÁSZF</a>
+      <a href="#">Impresszum</a>
+    </div>
+  </div>
+</footer>
+
+<script src="../site.js"></script>
+<script src="../cart.js"></script>
+<script src="../catalog.js"></script>
+<script src="../checkout-config.js"></script>
+<script src="../checkout.js"></script>
+</body>
+</html>

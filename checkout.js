@@ -233,7 +233,7 @@
       order.orderNumber = res.orderNumber;
       try { sessionStorage.setItem('argo-last-order', JSON.stringify(order)); } catch (err) { /* page still works, without details */ }
       Cart.clear();
-      window.location.href = '/koszonjuk/';
+      window.location.href = '../koszonjuk/';
     }, function () {
       submitting = false;
       btn.disabled = false;
