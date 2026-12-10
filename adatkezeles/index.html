@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adatkezelés – Argoclima Magyarország</title>
+  <link rel="icon" href="../assets/argo-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="co-body">
+
+<a class="skip" href="#main">Ugrás a tartalomra</a>
+
+<header class="site-header is-solid">
+  <a href="../" class="logo" aria-label="Argo – improve your life, főoldal"><img src="../assets/argo-logo.png" alt="Argo – improve your life" width="281" height="205"></a>
+  <nav id="site-nav" class="site-nav" aria-label="Fő navigáció">
+    <a href="../">Főoldal</a>
+    <a href="../#termekek">Kategóriák</a>
+    <a href="../#valaszto">Melyik való neked?</a>
+    <a href="../#kinalat">Termékek</a>
+    <a href="../#gyik">GYIK</a>
+    <a href="../#hirlevel">Hírlevél</a>
+  </nav>
+  <div class="header-actions">
+    <span class="cart-spot" aria-hidden="true"></span>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menü</span>
+      <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+    </button>
+  </div>
+</header>
+
+<!-- Cart pill: fixed to the top right corner while scrolling, kept outside the header -->
+<a class="cart-link cart-fixed" href="../kosar/" aria-label="Kosár, 0 termék"><span class="cart-label">Kosár</span><span class="cart-count" aria-hidden="true">0</span></a>
+
+<!-- Info page template (Szállítás és garancia, Adatkezelés, ÁSZF, Impresszum): replace every [Szöveg helye] paragraph -->
+<main id="main" class="container legal-main">
+  <article class="legal">
+    <a class="legal-back" href="../"><span aria-hidden="true">←</span> Vissza a főoldalra</a>
+    <h1>Adatkezelés</h1>
+    <p class="legal-meta">Hatályos: [dátum]</p>
+    <p class="legal-lead">Milyen adataidat kezeljük, mire használjuk őket, és milyen jogaid vannak.</p>
+
+    <h2>Az adatkezelő</h2>
+    <p class="legal-ph">[Szöveg helye] – a cég neve, székhelye, cégjegyzékszáma és elérhetősége.</p>
+
+    <h2>Milyen adatokat kezelünk</h2>
+    <p class="legal-ph">[Szöveg helye] – rendelés, hírlevél-feliratkozás és kapcsolatfelvétel során megadott adatok.</p>
+
+    <h2>Mire használjuk az adatokat</h2>
+    <p class="legal-ph">[Szöveg helye] – az adatkezelés célja és jogalapja.</p>
+
+    <h2>Meddig őrizzük</h2>
+    <p class="legal-ph">[Szöveg helye] – az egyes adatok megőrzési ideje.</p>
+
+    <h2>Kinek adjuk át</h2>
+    <p class="legal-ph">[Szöveg helye] – futárszolgálat, fizetési szolgáltató, tárhelyszolgáltató és más adatfeldolgozók.</p>
+
+    <h2>Sütik</h2>
+    <p class="legal-ph">[Szöveg helye] – milyen sütiket használ az oldal (pl. a kosár a böngészőben tárolódik).</p>
+
+    <h2>A jogaid</h2>
+    <p class="legal-ph">[Szöveg helye] – hozzáférés, helyesbítés, törlés, tiltakozás, panasz a NAIH-nál.</p>
+  </article>
+</main>
+
+<!-- FOOTER (same as the homepage) -->
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <img class="footer-logo" src="../assets/argo-logo.png" alt="Argo – improve your life" width="281" height="205">
+      <p>Az olasz Argoclima hivatalos magyar oldala.</p>
+    </div>
+    <div>
+      <h4>Klímák</h4>
+      <a href="../?kat=huto#kinalat" data-category="huto">Hűtő</a>
+      <a href="../?kat=huto-futo#kinalat" data-category="huto-futo">Hűtő-fűtő</a>
+      <a href="../?kat=kulteri-nelkul#kinalat" data-category="kulteri-nelkul">Kültéri egység nélkül</a>
+      <a href="../#kinalat" data-category="all">Webshop</a>
+    </div>
+    <div>
+      <h4>Segítség</h4>
+      <a href="../#valaszto">Melyik való neked?</a>
+      <a href="../#gyik">Gyakori kérdések</a>
+      <a href="../szallitas-es-garancia/">Szállítás és garancia</a>
+      <a href="../adatkezeles/">Adatkezelés</a>
+    </div>
+    <div>
+      <h4>Kapcsolat</h4>
+      <a href="tel:+36000000000">[+36 XX XXX XXXX]</a>
+      <a href="mailto:info@argoclima.hu">[info@argoclima.hu]</a>
+      <span>[Cím helye]</span>
+    </div>
+  </div>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Argoclima Magyarország</span>
+      <a href="../aszf/">ÁSZF</a>
+      <a href="../impresszum/">Impresszum</a>
+    </div>
+  </div>
+</footer>
+<script src="../site.js"></script>
+<script src="../cart.js"></script>
+</body>
+</html>

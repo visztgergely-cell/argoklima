@@ -439,6 +439,13 @@
     window.scrollTo({ top: Math.max(0, top), behavior: instant || reduceMotion.matches ? 'instant' : 'smooth' });
   }
 
+  // the head script removes the hash unless we came from one of our own pages
+  var arrivedWithHash = location.hash.length > 1;
+  var userMoved = false;
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) {
+    addEventListener(t, function () { userMoved = true; }, { once: true, passive: true });
+  });
+
   if (catalogGrid) {
     // show the right tab straight away, even while the products are loading
     setCategory(activeCategory, { url: false });
@@ -451,6 +458,12 @@
         setCategory(activeCategory, { url: false });
         // a direct link / reload with ?kat= opens the products section
         if (categoryFromUrl()) scrollToTabs(true);
+        // arrived from another page with #section (e.g. footer "Gyakori kérdések"): the products
+        // just pushed everything below them down, so land on the section again
+        else if (arrivedWithHash && !userMoved) {
+          var target = document.getElementById(location.hash.slice(1));
+          if (target) target.scrollIntoView({ behavior: 'instant', block: 'start' });
+        }
       })
       .catch(function () {
         catalogGrid.innerHTML = '<p class="catalog-empty">A termékek most nem töltődtek be. Frissítsd az oldalt, vagy nézd meg őket a <a href="https://xxl-klima.hu/argoclima">webshopban</a>.</p>';
@@ -463,11 +476,11 @@
     });
   }
 
-  /* ---------- Category cards: set the category first, then scroll ---------- */
-  document.querySelectorAll('#cards .card[data-category]').forEach(function (card) {
-    card.addEventListener('click', function (e) {
-      e.preventDefault();                            // the button's href (?kat=…#kinalat) is the no-JS fallback
-      setCategory(card.dataset.category, { hash: '#kinalat' });
+  /* ---------- Category cards + footer "Klímák" links: set the category first, then scroll ---------- */
+  document.querySelectorAll('#cards .card[data-category], .site-footer a[data-category]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();                            // the href (?kat=…#kinalat) is the no-JS fallback
+      setCategory(el.dataset.category, { hash: '#kinalat' });
       scrollToTabs(false);
     });
   });

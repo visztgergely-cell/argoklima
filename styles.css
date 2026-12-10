@@ -1124,6 +1124,23 @@ p { margin: 0; }
   .ty-layout { grid-template-columns: minmax(0, 1.3fr) minmax(320px, 1fr); gap: 72px; align-items: start; }
 }
 
+/* ============ Info pages (Szállítás és garancia, Adatkezelés, ÁSZF, Impresszum) ============ */
+.legal-main { padding-top: 40px; padding-bottom: 120px; }
+.legal { max-width: 720px; }
+.legal-back {
+  display: inline-block; margin-bottom: 36px; font-size: 15px; font-weight: 500; color: var(--muted); text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat; transition: background-size .25s ease, color .2s;
+}
+.legal-back:hover { color: var(--navy); background-size: 100% 1px; }
+.legal-back:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.legal h1 { font-family: var(--font-head); font-size: clamp(36px, 5.5vw, 60px); line-height: 1.02; letter-spacing: -.035em; }
+.legal h2 { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--rule); font-size: 22px; line-height: 1.25; }
+.legal > p { margin-top: 12px; font-size: 17px; line-height: 1.7; color: var(--text-2); }
+.legal > .legal-meta { margin-top: 14px; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.legal > .legal-lead { margin-top: 24px; font-size: 19px; line-height: 1.55; }
+/* placeholder paragraphs: clearly unfinished until the real text arrives */
+.legal > .legal-ph { padding: 12px 16px; border-left: 2px solid var(--blue); background: rgba(19, 32, 43, .04); color: var(--muted); }
+
 /* ============ Sticky menu (fixed in its header position) ============ */
 /* Desktop: the nav pill stays where it is in the header row (20px from the top, centred). */
 .site-nav {
