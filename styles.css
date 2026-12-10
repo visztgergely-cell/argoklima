@@ -133,6 +133,7 @@ p { margin: 0; }
 .temps small { font-size: 13px; color: var(--muted); }
 .temps b { font-family: var(--font-head); font-size: 44px; line-height: 1; }
 .temps b.cool { color: var(--blue); }
+.temps b.hot { color: var(--red); }
 .temps i { width: 1px; height: 56px; background: #c9c3bb; }
 .ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .ctas .btn { padding: 14px 26px; gap: 10px; }
